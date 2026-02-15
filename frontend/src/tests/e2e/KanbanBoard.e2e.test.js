@@ -1,7 +1,10 @@
 import { test, expect } from "@playwright/test";
 
-test("User can add a task and see it on the board", async ({ page }) => {
-  await page.goto("http://localhost:3000");
+test("create task", async ({ page }) => {
+  await page.goto("http://localhost:5173");
 
-  await expect(page.getByText("Real-time Kanban Board")).toBeVisible();
+  await page.fill("input[placeholder='Task title']", "Test Task");
+  await page.click("text=Add Task");
+
+  await expect(page.locator("text=Test Task")).toBeVisible();
 });
